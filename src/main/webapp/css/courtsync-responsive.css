@@ -1,0 +1,359 @@
+
+/* CourtSync Pro - responsive compatibility layer
+   Frontend-only: no controller, model, repository, database or authentication changes. */
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+*, *::before, *::after { box-sizing: border-box; }
+img, svg, video, canvas, iframe { max-width: 100%; height: auto; }
+button, input, select, textarea { max-width: 100%; }
+a, button, .btn { -webkit-tap-highlight-color: transparent; }
+
+.sidebar .nav-link,
+.sidebar a,
+.sidebar button {
+    min-width: 0;
+}
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.sidebar .nav-link i,
+.sidebar a i,
+.sidebar button i {
+    flex: 0 0 auto;
+}
+.sidebar .nav-link span,
+.sidebar a span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.topbar, header, .navbar {
+    min-width: 0;
+    max-width: 100%;
+}
+.topbar > *, header > *, .navbar > * {
+    min-width: 0;
+}
+.card, .panel, .content-card, .form-card, .table-card, .profile-card {
+    max-width: 100%;
+}
+pre, code { max-width: 100%; overflow-x: auto; }
+table {
+    max-width: 100%;
+}
+.cs-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+.cs-table-scroll table {
+    min-width: 640px;
+    margin-bottom: 0;
+}
+.form-control, .form-select, textarea {
+    min-width: 0;
+}
+.row {
+    --bs-gutter-x: 1rem;
+}
+.cs-mobile-backdrop {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    body {
+        overflow-x: hidden !important;
+    }
+
+    .sidebar {
+        transform: translateX(-105%);
+        transition: transform .25s ease !important;
+        width: min(280px, 86vw) !important;
+        max-width: 86vw;
+        z-index: 1200 !important;
+    }
+    .sidebar.show {
+        transform: translateX(0) !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .cs-mobile-menu {
+        display: flex !important;
+        position: fixed !important;
+        top: 12px !important;
+        left: 12px !important;
+        width: 44px !important;
+        height: 44px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 10px !important;
+        z-index: 1300 !important;
+        background: #0F172A !important;
+        color: #fff !important;
+        box-shadow: 0 6px 18px rgba(0,0,0,.18) !important;
+        font-size: 20px !important;
+    }
+
+    /* Existing menu-toggle buttons are kept functional and brought above content. */
+    .menu-toggle {
+        z-index: 1300 !important;
+    }
+
+    .cs-mobile-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 1100;
+        background: rgba(15,23,42,.35);
+        display: none;
+    }
+    body.cs-sidebar-open .cs-mobile-backdrop {
+        display: block;
+    }
+
+    .topbar {
+        padding-left: 68px !important;
+        padding-right: 14px !important;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .topbar h1, .topbar h2, .topbar h3 {
+        font-size: clamp(18px, 4.8vw, 24px) !important;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .main-wrapper, .content, .page-content, .dashboard-content {
+        max-width: 100% !important;
+        overflow-x: hidden;
+    }
+
+    .grid, .stats-grid, .cards-grid, .content-row, .two-column,
+    .three-column, .dashboard-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .d-flex:not(.flex-nowrap) {
+        flex-wrap: wrap;
+    }
+
+    .btn, button {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+    .main-wrapper, .content, .page-content, .dashboard-content {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+    .topbar {
+        min-height: 64px;
+    }
+    .card, .panel, .content-card, .form-card, .table-card, .profile-card {
+        width: 100% !important;
+    }
+    .row > * {
+        margin-bottom: 10px;
+    }
+    .modal-dialog {
+        width: calc(100% - 24px);
+        max-width: none;
+        margin: 12px auto;
+    }
+    .modal-body {
+        overflow-wrap: anywhere;
+    }
+    .table-responsive {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media (max-width: 576px) {
+    .cs-mobile-menu, .menu-toggle {
+        width: 42px !important;
+        height: 42px !important;
+    }
+    .topbar {
+        padding-left: 64px !important;
+    }
+    .btn {
+        max-width: 100%;
+    }
+    .form-control, .form-select, textarea {
+        font-size: 16px !important; /* prevents iOS/phone zoom on focused fields */
+    }
+    .modal-dialog {
+        width: calc(100% - 16px);
+        margin: 8px auto;
+    }
+    .alert {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* ===== Targeted responsive corrections (frontend only) ===== */
+@media (max-width: 992px) {
+    /* Never let the mobile sidebar occupy page space. */
+    .sidebar {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        height: 100vh !important;
+        margin: 0 !important;
+    }
+
+    /* Admin dashboard footer must remain fully visible on phones/tablets. */
+    .footer {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .footer-content {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .footer .bi-envelope,
+    .footer a[href*="support-email"] {
+        min-width: 0 !important;
+    }
+
+    .footer a[href*="support-email"] {
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+        white-space: normal !important;
+    }
+}
+
+@media (max-width: 768px) {
+    /* adminclientr: remove the old mobile sidebar spacing and keep the page flush. */
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .main-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 20px 14px !important;
+        margin: 0 !important;
+    }
+
+    .content-header {
+        margin-bottom: 20px !important;
+    }
+
+    .clients-grid {
+        width: 100% !important;
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    .client-card {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* Client dashboard: keep View Updated Profile inside the lawyer card. */
+    .case-card > .btn-contact[href*="Contactlawyer"] {
+        flex: 0 0 auto !important;
+        max-width: 100% !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+}
+
+@media (max-width: 576px) {
+    /* Contact/email column: never clip the Gmail address. */
+    .footer-content {
+        grid-template-columns: 1fr !important;
+        gap: 22px !important;
+    }
+
+    .footer a[href*="support-email"] {
+        display: block !important;
+        width: 100% !important;
+        line-height: 1.5 !important;
+        padding-right: 4px !important;
+    }
+
+    /* Client lawyer card becomes a clean vertical card on small phones. */
+    .case-card > .btn-contact[href*="Contactlawyer"] {
+        width: 100% !important;
+        flex: 0 0 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+        margin-top: 4px !important;
+        padding: 11px 14px !important;
+    }
+}
+
+/* ===== Final requested corrections ===== */
+@media (max-width: 992px) {
+    .lawyer-profile-card {
+        flex-wrap: wrap !important;
+        align-items: center !important;
+    }
+    .lawyer-profile-card > div {
+        min-width: 0 !important;
+        flex: 1 1 180px !important;
+    }
+    .lawyer-profile-card > .btn-contact {
+        min-height: 52px !important;
+        height: 52px !important;
+        padding: 14px 20px !important;
+        margin-top: 4px !important;
+        flex: 0 0 auto !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        line-height: 1.2 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+}
+@media (max-width: 576px) {
+    .lawyer-profile-card {
+        align-items: flex-start !important;
+        gap: 14px !important;
+    }
+    .lawyer-profile-card > img {
+        flex: 0 0 64px !important;
+    }
+    .lawyer-profile-card > div {
+        flex: 1 1 calc(100% - 82px) !important;
+    }
+    .lawyer-profile-card > .btn-contact {
+        width: 100% !important;
+        flex: 0 0 100% !important;
+        min-height: 54px !important;
+        height: 54px !important;
+        margin-top: 2px !important;
+    }
+}
